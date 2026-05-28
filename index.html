@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti Allisson 💙</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+  color: white;
+}
+
+/* TARJETA CENTRADA PERFECTO */
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255,255,255,0.1);
+  padding: 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 38px;
+  color: #66ccff;
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+/* BOTÓN */
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 20px;
+  background: #66ccff;
+  color: #003344;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* CORAZONES */
+.heart {
+  position: absolute;
+  color: #66ccff;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh);
+    opacity: 0;
+  }
+}
+
+/* POPUP */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: rgba(0,0,0,0.85);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  z-index: 5;
+  transition: 0.3s;
+  width: 80%;
+  max-width: 400px;
+}
+
+.popup.active {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Para ti, Allisson 💙</h1>
+  <p>
+    Desde que llegaste a mi vida, todo cambió para mejor.<br><br>
+    Eres la razón de mis sonrisas, de mis días felices<br>
+    y de todas mis ganas de seguir adelante.<br><br>
+    Gracias por existir, Allisson 💙
+  </p>
+
+  <button onclick="abrir()">Toca aquí 💙</button>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <span class="close" onclick="cerrar()">✖</span>
+  <h2>💖 Sorpresa 💖</h2>
+  <p>
+    Eres mi lugar favorito,<br>
+    mi persona favorita<br>
+    y mi historia favorita 💙<br><br>
+    Te amo muchísimo, Allisson 💙
+  </p>
+</div>
+
+<script>
+function abrir() {
+  document.getElementById("popup").classList.add("active");
+}
+
+function cerrar() {
+  document.getElementById("popup").classList.remove("active");
+}
+
+/* CREAR CORAZONES */
+function crearCorazon() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💙";
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+
+setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
